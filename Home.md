@@ -148,7 +148,7 @@ the build system.
 process.
 
 ## Deployment diagram
-![image](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/large_scheme.png)
+![image](img/large_scheme.png)
 *Figure 1: Diagram depicting the process of deploying a deep learning model to an embedded device running Elk Audio OS. Plugin and dependency compilation happens on a Host computer (top left), where the Elk-PI toolchain allows to cross-compile the source code. Library binaries are linked during plugin compilation, which produces the binary file for a VST plugin that can execute on the target device (right). The compiled plugin has to be moved to the embedded computer running Elk Audio OS, where Elk's DAW Sushi can be configured to load it into a new track and process audio in real-time. The lower part represents the training, testing, and model export phases required for either TensorFlow or frameworks that export to the ONNX format, such as Pytorch. Dashed arrows labeled as 1 and 2 represent two distinct options for model integration: in option 1 the deep learning model gets integrated as JUCE BinaryData into the plugin's binary, while for option 2 the model can be simply copied to the device. For the latter, the plugin code must load the model from a path relative to the target's folder structure.*
 
 
@@ -217,33 +217,33 @@ compatible with Elk Audio OS are the following:
 1. Open the Projucer app and create a new Audio Plugin project
 
 2. Edit settings (View \> Show Project Settings):
-    ![juce settings](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-settings.png)
+    ![juce settings](img/juce-settings.png)
     1. Set VST3 or VST legacy as Plugin Formats (Specify VST legacy
         only if in possession of the now discontinued VST2 SDK, which
         should eventually be linked in File \> Global Paths);
-    ![juce formats](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-formats.png)
-    ![juce paths](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-paths.png)
+    ![juce formats](img/juce-formats.png)
+    ![juce paths](img/juce-paths.png)
     2. Add header folder paths for the inference engine and other
         dependencies in the *Header Search Paths* field. Paths are
         relative to the `Builds/<exporter-name>/` folder;
-    ![juce-headersearchpaths](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-headersearchpaths.png)
+    ![juce-headersearchpaths](img/juce-headersearchpaths.png)
 3. Disable `JUCE_WEB_BROWSER` in the *juce_gui_extra module* (in the Modules panel, on the
     left of the Projucer window);
-    ![juce-browserdisable](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-browserdisable.png)
+    ![juce-browserdisable](img/juce-browserdisable.png)
 4. Create a Linux Makefile exporter (Exporters panel):
     1. Click the plus icon to create the exporter and specify Linux
         Makefile;
-        ![juce-exporter](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-createexporter.png)
+        ![juce-exporter](img/juce-createexporter.png)
     2. On the main Linux Makefile exporter panel (click on the
         explorer) add the name of the libraries to include in the
         *External Libraries to Link* (e.g., `onnxruntime` , to include the binary `libonnxruntime.so`);
-        ![juce-addlib](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-addlib.png)
+        ![juce-addlib](img/juce-addlib.png)
     3. On all the configuration panels (e.g., Debug and Release) add
         the paths to the included libraries. Paths are relative to the `Builds/<exporter-name>/`
         folder. Make sure that the path leads to a version of the
         library binary compiled for the target architecture
         Linux-aarch64. Refer to the section on [dependencies compilation](#dependencies-compilation)};
-        ![juce-libpaths](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/juce-libpaths.png)
+        ![juce-libpaths](img/juce-libpaths.png)
 5. Save the project to create the build directory structure and
     Makefiles.
 6. Manually add a cross-compile script to the `Build/<exporter_name>` folder. See
@@ -611,7 +611,7 @@ update its output every three seconds:
 watch -n 3 cat /proc/xenomai/sched/stat
 ```
 
-![elk-msw](https://github.com/domenicostefani/elk-audio-AI-tutorial/blob/main/guide/img/elk-msw.png)
+![elk-msw](img/elk-msw.png)
 *Example of a malfunctioning plugin, with multiple mode switches on different sushi threads*
 
 Version 1.0.0, which was released while this guide was being finalized,
