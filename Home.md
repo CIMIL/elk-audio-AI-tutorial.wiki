@@ -1,3 +1,5 @@
+# Guide on Real‐Time Embedded Deep Learning Deployment for Elk Audio OS
+
 This guide contains a more detailed and up to date version of the instructions provided in the paper:  
   
 *Domenico Stefani, Luca Turchet **"Real-Time Embedded Deep Learning on Elk Audio OS"** in International Symposium on the Internet of Sounds (IS<sup>2</sup>), Pisa, Italy Oct 2023 (Accepted)*
